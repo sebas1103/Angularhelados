@@ -1,0 +1,83 @@
+<div class="categoria-container">
+
+  <h2>🍨 Gestión de Helados</h2>
+
+  <form [formGroup]="heladoForm" (ngSubmit)="guardar()" class="categoria-form">
+
+    <div class="form-group">
+      <label>Nombre</label>
+      <input type="text" formControlName="nombre" placeholder="Ej: Helado clásico">
+    </div>
+
+    <div class="form-group">
+      <label>Sabor</label>
+      <input type="text" formControlName="sabor" placeholder="Ej: Vainilla">
+    </div>
+
+    <div class="form-group">
+      <label>Precio (S/)</label>
+      <input type="number" formControlName="precio" placeholder="Ej: 5.00">
+    </div>
+
+    <div class="form-group">
+      <label>Stock</label>
+      <input type="number" formControlName="stock" placeholder="Ej: 100">
+    </div>
+
+    <div class="form-group">
+      <label>Categoría</label>
+      <select formControlName="categoriaId">
+        <option value="">Seleccione</option>
+        <option *ngFor="let c of categorias" [value]="c.id">
+          {{ c.nombre }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-buttons">
+      <button type="submit" class="btn btn-primary">
+        {{ editando ? 'Actualizar' : 'Guardar' }}
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-secondary"
+        *ngIf="editando"
+        (click)="resetForm()"
+      >
+        Cancelar
+      </button>
+    </div>
+
+  </form>
+
+  <hr>
+
+  <table class="categoria-table">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Sabor</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>Categoría</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let h of helados">
+        <td>{{ h.nombre }}</td>
+        <td>{{ h.sabor }}</td>
+        <td>S/ {{ h.precio }}</td>
+        <td>{{ h.stock }}</td>
+        <td>{{ h.categoria.nombre }}</td>
+        <td>
+          <button class="btn btn-edit" (click)="editar(h)">Editar</button>
+          <button class="btn btn-delete" (click)="eliminar(h.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

@@ -1,0 +1,116 @@
+select {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 15px;
+}
+.total {
+  font-weight: bold;
+  color: #ff6f91;
+}
+.categoria-container {
+  max-width: 900px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.categoria-container h2 {
+  text-align: center;
+  color: #ff6f91;
+  margin-bottom: 25px;
+}
+
+.categoria-form {
+  background: #fff4f7;
+  padding: 20px;
+  border-radius: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #444;
+}
+
+.form-group input {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 15px;
+}
+
+.form-group input:focus {
+  border-color: #ff6f91;
+  outline: none;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ff6f91, #ff9671);
+  color: white;
+}
+
+.btn-secondary {
+  background: #ccc;
+}
+
+.categoria-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.categoria-table th {
+  background: #ff6f91;
+  color: white;
+  padding: 12px;
+}
+
+.categoria-table td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+.categoria-table tr:hover {
+  background: #fff0f5;
+}
+
+.btn-edit {
+  background: #4dabf7;
+  color: white;
+  margin-right: 6px;
+}
+
+.btn-delete {
+  background: #ff4d4d;
+  color: white;
+}

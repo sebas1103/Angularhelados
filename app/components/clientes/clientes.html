@@ -1,0 +1,57 @@
+<div class="categoria-container">
+
+  <h2>👥 Gestión de Clientes</h2>
+
+  <form [formGroup]="clienteForm" (ngSubmit)="guardar()" class="categoria-form">
+
+    <div class="form-group">
+      <label>Nombre</label>
+      <input type="text" formControlName="nombre" placeholder="Ej: Juan Pérez">
+    </div>
+
+    <div class="form-group">
+      <label>Teléfono</label>
+      <input type="text" formControlName="telefono" placeholder="Ej: 987654321">
+    </div>
+
+    <div class="form-buttons">
+      <button type="submit" class="btn btn-primary">
+        {{ editando ? 'Actualizar' : 'Guardar' }}
+      </button>
+
+      <button
+        type="button"
+        *ngIf="editando"
+        (click)="resetForm()"
+        class="btn btn-secondary"
+      >
+        Cancelar
+      </button>
+    </div>
+
+  </form>
+
+  <hr>
+
+  <table class="categoria-table">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Teléfono</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let c of clientes">
+        <td>{{ c.nombre }}</td>
+        <td>{{ c.telefono }}</td>
+        <td>
+          <button class="btn btn-edit" (click)="editar(c)">Editar</button>
+          <button class="btn btn-delete" (click)="eliminar(c.id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

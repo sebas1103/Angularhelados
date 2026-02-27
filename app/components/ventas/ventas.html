@@ -1,0 +1,110 @@
+<div class="categoria-container">
+
+  <h2>🧾 Registrar Venta</h2>
+
+  <form [formGroup]="ventaForm" class="categoria-form">
+
+    <div class="form-group">
+      <label>Cliente</label>
+      <select formControlName="cliente">
+        <option value="">Seleccione</option>
+        <option *ngFor="let c of clientes" [value]="c.id">
+          {{ c.nombre }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Empleado</label>
+      <select formControlName="empleado">
+        <option value="">Seleccione</option>
+        <option *ngFor="let e of empleados" [value]="e.id">
+          {{ e.nombre }} - {{ e.cargo }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Helado</label>
+      <select formControlName="helado">
+        <option value="">Seleccione</option>
+        <option *ngFor="let h of helados" [value]="h.id">
+          {{ h.nombre }} - S/ {{ h.precio }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Cantidad</label>
+      <input type="number" formControlName="cantidad">
+    </div>
+
+    <div class="form-buttons">
+      <button type="button" class="btn btn-primary" (click)="agregarDetalle()">
+        Agregar
+      </button>
+    </div>
+
+  </form>
+
+  <hr>
+
+  <h2>📦 Detalle de la Venta</h2>
+
+  <table class="categoria-table" *ngIf="detalles.length > 0">
+    <thead>
+      <tr>
+        <th>Helado</th>
+        <th>Cantidad</th>
+        <th>Precio Unit.</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let d of detalles">
+        <td>{{ d.helado.nombre }}</td>
+        <td>{{ d.cantidad }}</td>
+        <td>S/ {{ d.precioUnitario }}</td>
+        <td class="total">S/ {{ d.cantidad * d.precioUnitario }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 *ngIf="detalles.length > 0" style="text-align:right; color:#ff6f91;">
+    💰 Total: S/ {{ total() }}
+  </h3>
+
+  <div style="text-align:right;">
+    <button
+      class="btn btn-primary"
+      (click)="guardarVenta()"
+      [disabled]="detalles.length === 0"
+    >
+      Guardar Venta
+    </button>
+  </div>
+
+  <hr>
+
+  <h2>📊 Ventas Realizadas</h2>
+
+  <table class="categoria-table">
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Cliente</th>
+        <th>Empleado</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let v of ventas">
+        <td>{{ v.fecha | date:'short' }}</td>
+        <td>{{ v.cliente.nombre }}</td>
+        <td>{{ v.empleado.nombre }}</td>
+        <td class="total">S/ {{ v.total }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

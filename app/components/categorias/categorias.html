@@ -1,0 +1,49 @@
+<div class="categoria-container">
+
+  <h2>🍦 Gestión de Categorías</h2>
+
+  <form [formGroup]="categoriaForm" (ngSubmit)="guardar()" class="categoria-form">
+
+    <div class="form-group">
+      <label>Nombre de la categoría</label>
+      <input type="text" formControlName="nombre" placeholder="Ej: Helados artesanales">
+    </div>
+
+    <div class="form-buttons">
+      <button type="submit" class="btn btn-primary">
+        {{ editando ? 'Actualizar' : 'Guardar' }}
+      </button>
+
+      <button
+        type="button"
+        *ngIf="editando"
+        (click)="resetForm()"
+        class="btn btn-secondary"
+      >
+        Cancelar
+      </button>
+    </div>
+  </form>
+
+  <hr>
+
+  <table class="categoria-table">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let c of categorias">
+        <td>{{ c.nombre }}</td>
+        <td>
+          <button class="btn btn-edit" (click)="editar(c)">Editar</button>
+          <button class="btn btn-delete" (click)="eliminar(c.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+

@@ -1,0 +1,27 @@
+<div class="categoria-container">
+
+  <h2>🧾 Detalle de Ventas</h2>
+
+  <table class="categoria-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Helado</th>
+        <th>Cantidad</th>
+        <th>Precio Unitario</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let d of detalles">
+        <td>{{ d.id }}</td>
+        <td>{{ d.helado.nombre }}</td>
+        <td>{{ d.cantidad }}</td>
+        <td>S/ {{ d.precioUnitario }}</td>
+        <td class="total">S/ {{ totalDetalle(d) }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

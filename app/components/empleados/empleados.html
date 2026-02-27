@@ -1,0 +1,66 @@
+<div class="categoria-container">
+
+  <h2>👨‍💼 Registrar Empleado</h2>
+
+  <form [formGroup]="empleadoForm" class="categoria-form">
+
+    <div class="form-group">
+      <label>Nombre</label>
+      <input type="text" formControlName="nombre" placeholder="Ej: María López">
+    </div>
+
+    <div class="form-group">
+      <label>Cargo</label>
+      <input type="text" formControlName="cargo" placeholder="Ej: Vendedora">
+    </div>
+
+    <div class="form-group">
+      <label>Teléfono</label>
+      <input type="text" formControlName="telefono" placeholder="Ej: 987654321">
+    </div>
+
+    <div class="form-buttons">
+      <button type="button" class="btn btn-primary" (click)="guardar()">
+        {{ editando ? 'Actualizar' : 'Agregar' }}
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="resetForm()"
+        *ngIf="editando"
+      >
+        Cancelar
+      </button>
+    </div>
+
+  </form>
+
+  <hr>
+
+  <h2>📋 Lista de Empleados</h2>
+
+  <table class="categoria-table">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Cargo</th>
+        <th>Teléfono</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let e of empleados">
+        <td>{{ e.nombre }}</td>
+        <td>{{ e.cargo }}</td>
+        <td>{{ e.telefono }}</td>
+        <td>
+          <button class="btn btn-edit" (click)="editar(e)">Editar</button>
+          <button class="btn btn-delete" (click)="eliminar(e.id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
